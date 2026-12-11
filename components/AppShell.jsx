@@ -524,7 +524,7 @@ function Empty({ isAdmin, onAdd }) {
 
 function Overlay({ onClose, children }) {
   return (
-    <div className="fixed inset-0 z-40 grid place-items-end sm:place-items-center p-0 sm:p-4 bg-stone-900/40 dark:bg-black/70"
+    <div className="fixed inset-x-0 top-0 z-40 h-[100dvh] grid place-items-end sm:place-items-center p-0 sm:p-4 bg-stone-900/40 dark:bg-black/70"
       onClick={onClose}>
       <div className="w-full sm:w-auto flex justify-center" onClick={(e) => e.stopPropagation()}>{children}</div>
     </div>
@@ -546,7 +546,7 @@ function Info({ icon, label, value }) {
 function Detail({ a, isAdmin, onClose, onEdit, onDelete }) {
   return (
     <Overlay onClose={onClose}>
-      <div className={cx("w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col", PANEL)}>
+      <div className={cx("w-full max-w-lg overflow-hidden max-h-[90dvh] flex flex-col", PANEL)}>
         <div className="relative">
           <Photo src={a.zdjecie} className="h-56 w-full" iconSize={36} />
           <button onClick={onClose} className="absolute top-3 right-3 h-9 w-9 grid place-items-center rounded-full bg-black/40 text-white hover:bg-black/60 transition"><X size={18} /></button>
@@ -703,7 +703,7 @@ function EntryForm({ gminas, initial, onCancel, onSaved }) {
 
   return (
     <Overlay onClose={onCancel}>
-      <div className={cx("w-full max-w-lg max-h-[92vh] flex flex-col", PANEL)}>
+      <div className={cx("w-full max-w-lg max-h-[92dvh] flex flex-col", PANEL)}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-stone-800">
           <h2 className="font-semibold">{initial ? "Edytuj wpis" : "Nowe zwierzę"}</h2>
           <button onClick={onCancel} className={cx("p-1.5 rounded-lg transition", SUBTLE_HOVER)}><X size={18} /></button>
@@ -800,7 +800,7 @@ function EntryForm({ gminas, initial, onCancel, onSaved }) {
           {err && <p className="text-sm text-red-500">{err}</p>}
         </div>
 
-        <div className="flex gap-2 px-5 py-4 border-t border-stone-200 dark:border-stone-800">
+        <div className="flex gap-2 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-stone-200 dark:border-stone-800">
           <button onClick={onCancel} className={cx("flex-1 rounded-xl border border-stone-200 dark:border-stone-800 py-2.5 text-sm font-medium transition", SUBTLE_HOVER)}>Anuluj</button>
           <button onClick={submit} disabled={busy} className="flex-1 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white py-2.5 text-sm font-medium transition">
             {busy ? "Zapisywanie…" : "Zapisz"}
@@ -844,7 +844,7 @@ function SettingsPanel({ gminas, exportPending, lastExportSentAt, selectedGmina,
 
   return (
     <Overlay onClose={onClose}>
-      <div className={cx("w-full max-w-lg max-h-[92vh] flex flex-col", PANEL)}>
+      <div className={cx("w-full max-w-lg max-h-[92dvh] flex flex-col", PANEL)}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-stone-800">
           <h2 className="font-semibold flex items-center gap-2"><Settings size={18} /> Ustawienia</h2>
           <button onClick={onClose} className={cx("p-1.5 rounded-lg transition", SUBTLE_HOVER)}><X size={18} /></button>
@@ -932,7 +932,7 @@ function SettingsPanel({ gminas, exportPending, lastExportSentAt, selectedGmina,
           {msg && <p className="text-sm text-amber-600 dark:text-amber-400">{msg}</p>}
         </div>
 
-        <div className="flex gap-2 px-5 py-4 border-t border-stone-200 dark:border-stone-800">
+        <div className="flex gap-2 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-stone-200 dark:border-stone-800">
           <button onClick={onClose} className={cx("flex-1 rounded-xl border border-stone-200 dark:border-stone-800 py-2.5 text-sm font-medium transition", SUBTLE_HOVER)}>Zamknij</button>
           <button onClick={save} disabled={busy} className="flex-1 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white py-2.5 text-sm font-medium transition">
             {busy ? "Zapisywanie…" : "Zapisz gminy"}
